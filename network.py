@@ -1,7 +1,7 @@
 import math
 import random
 from engine import *
-
+import json
 
 def sigmoid(z):
     return 1 / (1 + math.exp(-z))
@@ -109,3 +109,18 @@ def check_gradients(net, x, target):
         for i in range(net.n_in):
             worst = max(worst, abs(numeric(net.w[j], i) - gw[j][i]))
     return worst
+
+def save_network(net, path="weights.json"):
+    with open(path, "w") as f:
+        json.dump({
+            "n_in": net.n_in, "n_hid": net.n_hid, "n_out": net.n_out, "lr": net.lr,
+            "w": net.w, "b": net.b, "v": net.v, "c": net.c,
+        }, f)
+
+
+def load_network(path="weights.json"):
+    with open(path) as f:
+        d = json.load(f)
+    net = Network(d["n_in"], d["n_hid"], d["n_out"], d["lr"])
+    net.w, net.b, net.v, net.c = d["w"], d["b"], d["v"], d["c"]
+    return net

@@ -28,7 +28,9 @@ if __name__ == "__main__":
     worst = max(check_gradients(small, x, d) for x, d in random.sample(data, 20))
     print(f"\nGradient check, worst difference: {worst:.2e}")
 
-    net = load_network()
+    net = make_network(0.1, 1500)
+    save_network(net)
+    print(accuracy(net, data))
 
     while input("\nPlay against the AI? (y/n) ").strip().lower() == "y":
         play_human(net)

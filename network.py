@@ -116,11 +116,13 @@ def save_network(net, path="weights.json"):
             "n_in": net.n_in, "n_hid": net.n_hid, "n_out": net.n_out, "lr": net.lr,
             "w": net.w, "b": net.b, "v": net.v, "c": net.c,
         }, f)
+        print("Successfully saved network to ", path)
 
 
 def load_network(path="weights.json"):
     with open(path) as f:
         d = json.load(f)
+        print("Successfully loaded network at ", path)
     net = Network(d["n_in"], d["n_hid"], d["n_out"], d["lr"])
     net.w, net.b, net.v, net.c = d["w"], d["b"], d["v"], d["c"]
     return net
